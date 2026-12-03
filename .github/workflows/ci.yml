@@ -31,3 +31,8 @@ jobs:
 
       # Includes tests/test_vectors.py, which replays the vendored
       # conformance vectors in-process. A Python developer gets a
+      # contract failure without needing Node installed.
+      - run: PYTHONPATH=src python -m unittest discover -s tests -v
+
+  conformance:
+    name: conformance harness
