@@ -9,3 +9,11 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (python ${{ matrix.python-version }})
+    # Pinned, not ubuntu-latest: 26.04 ships no Python 3.8 or 3.9 builds,
