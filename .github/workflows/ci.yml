@@ -17,3 +17,17 @@ jobs:
   test:
     name: test (python ${{ matrix.python-version }})
     # Pinned, not ubuntu-latest: 26.04 ships no Python 3.8 or 3.9 builds,
+    # and 3.8 is the declared floor in pyproject.toml.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # Includes tests/test_vectors.py, which replays the vendored
+      # conformance vectors in-process. A Python developer gets a
