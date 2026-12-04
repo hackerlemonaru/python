@@ -63,3 +63,8 @@ jobs:
         run: |
           PYTHONPATH=src node .reference/spec/harness/run-vectors.mjs \
             --json conformance.json -- python -m restless._conformance
+
+      - name: Differential fuzz against the reference
+        run: |
+          cd .reference && npm ci && npm run spec:driver && cd ..
+          PYTHONPATH=src node .reference/spec/harness/fuzz.mjs \
