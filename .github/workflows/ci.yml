@@ -68,3 +68,11 @@ jobs:
         run: |
           cd .reference && npm ci && npm run spec:driver && cd ..
           PYTHONPATH=src node .reference/spec/harness/fuzz.mjs \
+            --ref "node .reference/spec/driver/.build/node.js" \
+            --test "python -m restless._conformance" \
+            --iterations 20000
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conformance-report
+          path: conformance.json
