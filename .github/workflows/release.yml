@@ -41,3 +41,9 @@ jobs:
           echo "tag=$tag declared=$declared"
           if [ "$tag" != "$declared" ]; then
             echo "::error::tag $GITHUB_REF_NAME does not match pyproject version $declared"
+            exit 1
+          fi
+
+      # The repo containing a file says nothing about the artifact containing
+      # it. install.md is the installation reference the CLI reads out of the
+      # INSTALLED package, and it reached the sdist but not the wheel until it
