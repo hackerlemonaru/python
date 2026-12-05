@@ -18,3 +18,8 @@ permissions:
 jobs:
   # Everything that can fail should fail HERE, before the upload job, because a
   # PyPI version number can never be reused. A yanked release still burns it.
+  verify:
+    name: build and verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
