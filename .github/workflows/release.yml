@@ -47,3 +47,15 @@ jobs:
       # The repo containing a file says nothing about the artifact containing
       # it. install.md is the installation reference the CLI reads out of the
       # INSTALLED package, and it reached the sdist but not the wheel until it
+      # was declared as package-data. LICENSE has the same failure mode.
+      - name: Required files must be inside the wheel
+        run: |
+          wheel=$(ls dist/*.whl)
+          contents=$(unzip -Z1 "$wheel")
+          echo "$contents"
+          for required in restless/install.md restless/py.typed; do
+            echo "$contents" | grep -qx "$required" || {
+              echo "::error::$required missing from $wheel"; exit 1; }
+          done
+          echo "$contents" | grep -q 'dist-info/licenses/LICENSE' || {
+            echo "::error::LICENSE missing from $wheel"; exit 1; }
