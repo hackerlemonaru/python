@@ -59,3 +59,8 @@ jobs:
           done
           echo "$contents" | grep -q 'dist-info/licenses/LICENSE' || {
             echo "::error::LICENSE missing from $wheel"; exit 1; }
+
+      - run: twine check dist/*
+
+      # Install the built wheel the way a user would, into an environment that
+      # has never seen this source tree, and exercise it. Running the test suite
