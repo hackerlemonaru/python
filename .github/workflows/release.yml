@@ -90,3 +90,15 @@ jobs:
     permissions:
       id-token: write # required for OIDC; this is what replaces an API token
     steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  # Publishing can succeed while the result is still unusable, so the last word
+  # comes from the real index rather than from the upload step's exit code.
+  smoke:
+    name: install from PyPI
+    needs: publish
+    runs-on: ubuntu-latest
