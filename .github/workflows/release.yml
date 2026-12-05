@@ -64,3 +64,8 @@ jobs:
 
       # Install the built wheel the way a user would, into an environment that
       # has never seen this source tree, and exercise it. Running the test suite
+      # against ./src would pass even if the package shipped empty.
+      - name: Clean-environment install
+        run: |
+          python -m venv /tmp/smoke
+          /tmp/smoke/bin/pip install dist/*.whl
