@@ -37,3 +37,17 @@ divergence across ~98,000 fuzz comparisons on five seeds (24301, 991, 70117,
 8675309, 42), sampling ops included.
 
 The 7 skips are the `fp/stack-*` cases, which feed a v8-shaped stack into
+`fingerprint`. FP-044 makes frame parsing per-language and FP-046 requires
+the driver to report those as an unsupported dialect rather than guess. They
+are covered natively in `tests/test_stack_frames.py`.
+
+## Python-specific decisions
+
+Each of these is a place where the obvious Python code silently disagrees
+with the reference. They are the reason this SDK is byte-compatible.
+
+| Contract | What Python needs |
+|---|---|
+| PRIM-001, PRIM-003 | Every contract regex compiles with `re.ASCII`. Python's `\w`, `\d` and `\b` are Unicode-aware by default, which would change fingerprints for any non-ASCII message. |
+| PRIM-002 | `WS` is enumerated in `_fingerprint._WS_CHARS`. Neither `\s` nor `re.ASCII`-`\s` is the right set. |
+| PRIM-005 | `re.fullmatch` everywhere, never `^...$`. Python's `$` also matches before a trailing newline, so `"5\n"` would normalize to `:id` here and not in JS. |
