@@ -13,18 +13,3 @@ Declared in `src/restless/_version.py` (META-001).
 
 The harness and vectors live in the reference SDK, so the commands below
 assume it is checked out as a sibling (`../node`), which is how
-`setup.sh` in the install repo arranges things. The vectors in `spec/` here
-are a pinned copy, so `python -m unittest` alone works without it.
-
-
-```sh
-# in-process, no Node needed
-PYTHONPATH=src python -m unittest discover -s tests
-
-# the shared cross-language harness
-PYTHONPATH=src node ../node/spec/harness/run-vectors.mjs \
-  -- python -m restless._conformance
-
-# differential fuzz against the reference implementation
-PYTHONPATH=src node ../node/spec/harness/fuzz.mjs \
-  --ref  "node ../node/spec/driver/.build/node.js" \
