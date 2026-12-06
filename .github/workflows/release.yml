@@ -107,3 +107,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the published version and use it
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for attempt in 1 2 3 4 5 6; do
+            pip install "restless-sdk==$version" && break
+            echo "not visible yet, retrying ($attempt)"; sleep 20
+          done
+          python -c '
+          import restless, pathlib
+          print("installed", restless.__version__)
