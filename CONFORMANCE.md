@@ -25,3 +25,15 @@ PYTHONPATH=src python -m unittest discover -s tests
 PYTHONPATH=src node ../node/spec/harness/run-vectors.mjs \
   -- python -m restless._conformance
 
+# differential fuzz against the reference implementation
+PYTHONPATH=src node ../node/spec/harness/fuzz.mjs \
+  --ref  "node ../node/spec/driver/.build/node.js" \
+  --test "python -m restless._conformance" \
+  --iterations 20000
+```
+
+Current status: **269 vectors, 262 passed, 0 failed, 7 skipped.** Zero
+divergence across ~98,000 fuzz comparisons on five seeds (24301, 991, 70117,
+8675309, 42), sampling ops included.
+
+The 7 skips are the `fp/stack-*` cases, which feed a v8-shaped stack into
