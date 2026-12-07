@@ -14,3 +14,9 @@ npx restless init
 This scans your project, figures out your framework, generates an OpenAPI spec, and automatically wires the SDK into your server.
 
 # restless-sdk
+
+Capture your API traffic and send it to [Restless](https://restless.ai).
+
+Works with any **WSGI** app (Flask, Django, Pyramid, Bottle) or **ASGI** app
+(FastAPI, Starlette, Quart). Python 3.8+. No dependencies.
+
