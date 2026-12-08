@@ -106,3 +106,11 @@ real route, read after the response.
   message to an error in the dashboard, the SDK injects it as
   `debug.recovery`, read synchronously from an in-process cache, never
   blocking the response on a network call.
+- **Blocking.** Return `{"block": True}` from the setup callback to reject a
+  request before your handler runs.
+- **Sampling.** Send less for noisy endpoints without losing your counts.
+  Each endpoint is `"on"` (the default), `"off"`, `"errors"` (only status
+  >= 400), or a rate such as `0.1`: that fraction of successful requests is
+  logged in full and the rest without bodies, so counts, latency and
+  per-customer usage stay exact. A rate never applies to errors.
+
