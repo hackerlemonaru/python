@@ -114,3 +114,9 @@ real route, read after the response.
   logged in full and the rest without bodies, so counts, latency and
   per-customer usage stay exact. A rate never applies to errors.
 
+  ```python
+  client = restless.Restless(
+      os.environ["RESTLESS_KEY"],
+      sampling={
+          "default": "on",
+          "routes": {"GET /health": "off", "GET /status": "errors",
