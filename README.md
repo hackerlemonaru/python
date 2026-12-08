@@ -34,3 +34,9 @@ pip install restless-sdk
 import os
 import restless
 
+client = restless.Restless(os.environ["RESTLESS_KEY"])
+
+@client.setup
+def _(request):
+    return {
+        "api_key": client.mask(request.headers.get("authorization")),
