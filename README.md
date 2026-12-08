@@ -73,3 +73,9 @@ ASGI, so the same callback works whichever you are on.
 | accessor | what |
 |---|---|
 | `request.header(name)` | One header, case-insensitive. `request["authorization"]` is an alias. |
+| `request.headers` | All of them, as a case-insensitive mapping. |
+| `request.method` | `"GET"`, `"POST"`, ... |
+| `request.path` | Path, including any mount prefix. |
+| `request.query_string` | Raw query string, without the `?`. |
+| `request.url` | Full URL, as the capture records it. |
+| `request.environ` / `request.scope` | The raw WSGI environ or ASGI scope; the other is `None`. |
