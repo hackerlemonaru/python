@@ -138,3 +138,16 @@ real route, read after the response.
 Observability must not take down a production request path. Upload failures,
 callback exceptions, unserializable bodies and malformed input are all caught
 and swallowed (surfaced only under `DEBUG=restless`). Uploads happen on
+background threads, at most 4 at a time, each with a 10 s timeout, so a slow
+ingest cannot pile up threads or sockets in your process. When the ingest is
+overloaded and answers `503` or `429`, the batch is retried up to twice,
+honouring `Retry-After`. Failures it may already have stored (other statuses,
+timeouts, dropped connections) are not retried, so nothing is logged twice.
+
+## Environment variables
+
+| variable | purpose |
+|---|---|
+| `RESTLESS_KEY` | Your project API key, if you do not pass one explicitly. |
+| `RESTLESS_BASE_URL` | Override the ingest URL (self-hosted or staging). |
+| `DEBUG=restless` | Print upload diagnostics to stderr. |
