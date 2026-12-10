@@ -22,3 +22,11 @@
         },
         "debug": null
       },
+      "note": "Headers on every status; the body object stays 4xx/5xx only."
+    },
+    {
+      "id": "inject/2xx-301",
+      "requirement": "INJECT-001",
+      "op": "debugInjection",
+      "input": {
+        "status": 301,
