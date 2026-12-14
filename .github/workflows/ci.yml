@@ -60,3 +60,8 @@ jobs:
           path: .reference
 
       - name: Replay conformance vectors
+        run: |
+          PYTHONPATH=src node .reference/spec/harness/run-vectors.mjs \
+            --json conformance.json -- python -m restless._conformance
+
+      - name: Differential fuzz against the reference
