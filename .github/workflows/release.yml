@@ -9,3 +9,17 @@ name: Release
 # trust exactly this repo, this workflow filename and the `pypi` environment;
 # changing any of those three means updating the publisher on PyPI too.
 on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  # Everything that can fail should fail HERE, before the upload job, because a
+  # PyPI version number can never be reused. A yanked release still burns it.
+  verify:
+    name: build and verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
