@@ -23,3 +23,13 @@ PYTHONPATH=src python -m unittest discover -s tests
 
 # the shared cross-language harness
 PYTHONPATH=src node ../node/spec/harness/run-vectors.mjs \
+  -- python -m restless._conformance
+
+# differential fuzz against the reference implementation
+PYTHONPATH=src node ../node/spec/harness/fuzz.mjs \
+  --ref  "node ../node/spec/driver/.build/node.js" \
+  --test "python -m restless._conformance" \
+  --iterations 20000
+```
+
+Current status: **269 vectors, 262 passed, 0 failed, 7 skipped.** Zero
