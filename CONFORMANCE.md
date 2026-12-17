@@ -39,3 +39,12 @@ divergence across ~98,000 fuzz comparisons on five seeds (24301, 991, 70117,
 The 7 skips are the `fp/stack-*` cases, which feed a v8-shaped stack into
 `fingerprint`. FP-044 makes frame parsing per-language and FP-046 requires
 the driver to report those as an unsupported dialect rather than guess. They
+are covered natively in `tests/test_stack_frames.py`.
+
+## Python-specific decisions
+
+Each of these is a place where the obvious Python code silently disagrees
+with the reference. They are the reason this SDK is byte-compatible.
+
+| Contract | What Python needs |
+|---|---|
