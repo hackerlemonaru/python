@@ -60,3 +60,8 @@ Then wrap your app:
 ```python
 # Flask / Django / any WSGI
 app.wsgi_app = client.wsgi(app.wsgi_app)
+
+# FastAPI / Starlette / any ASGI
+app = client.asgi(app)
+```
+
