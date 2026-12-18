@@ -26,3 +26,14 @@ If you'd rather wire it up by hand:
 
 ```sh
 pip install restless-sdk
+```
+
+## Use
+
+```python
+import os
+import restless
+
+client = restless.Restless(os.environ["RESTLESS_KEY"])
+
+@client.setup
