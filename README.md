@@ -65,3 +65,8 @@ app.wsgi_app = client.wsgi(app.wsgi_app)
 app = client.asgi(app)
 ```
 
+## The request view
+
+The callback receives a read-only `RequestInfo`, identical under WSGI and
+ASGI, so the same callback works whichever you are on.
+
