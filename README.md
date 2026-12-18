@@ -37,3 +37,13 @@ import restless
 client = restless.Restless(os.environ["RESTLESS_KEY"])
 
 @client.setup
+def _(request):
+    return {
+        "api_key": client.mask(request.headers.get("authorization")),
+        "owner": {
+            # Permanent and immutable. A workspace id or database primary
+            # key, never an API key, email, or anything else that rotates:
+            # the dashboard pins a project's whole log history to this.
+            "id": workspace_id_for(request),
+            # Runs once per owner id, then caches. Put the expensive lookup
+            # here, not in the fields above.
