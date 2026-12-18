@@ -47,3 +47,16 @@ def _(request):
             "id": workspace_id_for(request),
             # Runs once per owner id, then caches. Put the expensive lookup
             # here, not in the fields above.
+            "enrich": lambda owner_id: {
+                "label": db.workspaces.get(owner_id).name,
+                "email": db.workspaces.get(owner_id).admin_emails,
+            },
+        },
+    }
+```
+
+Then wrap your app:
+
+```python
+# Flask / Django / any WSGI
+app.wsgi_app = client.wsgi(app.wsgi_app)
