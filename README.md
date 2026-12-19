@@ -83,3 +83,12 @@ ASGI, so the same callback works whichever you are on.
 Nothing is hidden by the wrapper: anything it does not model is still on
 `request.environ` / `request.scope`.
 
+`request.route` is normally `None` here. The callback runs before your
+application, so no router has matched yet. The captured log still gets the
+real route, read after the response.
+
+## What you get
+
+- **Lazy owner enrichment.** The `enrich` callback runs on the first request
+  from each owner id and then caches, so 100 requests from one workspace do
+  not mean 100 database lookups.
