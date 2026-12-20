@@ -158,3 +158,5 @@ This SDK implements version 1.4.0 of the Restless SDK Contract at level L2,
 and is verified against the shared cross-language conformance vectors. See
 [CONFORMANCE.md](./CONFORMANCE.md).
 
+## License
+MIT
