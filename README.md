@@ -146,3 +146,8 @@ timeouts, dropped connections) are not retried, so nothing is logged twice.
 
 ## Environment variables
 
+| variable | purpose |
+|---|---|
+| `RESTLESS_KEY` | Your project API key, if you do not pass one explicitly. |
+| `RESTLESS_BASE_URL` | Override the ingest URL (self-hosted or staging). |
+| `DEBUG=restless` | Print upload diagnostics to stderr. |
