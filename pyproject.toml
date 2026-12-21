@@ -16,3 +16,8 @@ dependencies = []
 [project.urls]
 Homepage = "https://restless.ai"
 
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# install.md ships INSIDE the package, not just in the sdist. The `api` CLI
