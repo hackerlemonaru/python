@@ -11,3 +11,8 @@ requires-python = ">=3.8"
 license = { text = "MIT" }
 authors = [{ name = "Restless" }]
 keywords = ["restless", "api", "logging", "observability", "wsgi", "asgi", "flask", "fastapi"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://restless.ai"
+
