@@ -39,3 +39,13 @@
       "input": {
         "status": 404,
         "method": "DELETE",
+        "route": "/user/{id}/posts/{postId}"
+      },
+      "expected": {
+        "strategy": "resource",
+        "key": "404:resource"
+      }
+    },
+    {
+      "id": "fp/404-paramless-route",
+      "requirement": "FP-013",
