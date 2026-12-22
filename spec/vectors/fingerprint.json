@@ -26,3 +26,16 @@
         "method": "GET",
         "route": "/car/123"
       },
+      "expected": {
+        "strategy": "resource",
+        "key": "404:resource"
+      },
+      "note": "Normalization runs BEFORE the parameter test, so a concrete id counts."
+    },
+    {
+      "id": "fp/404-collapses-across-routes",
+      "requirement": "FP-013",
+      "op": "fingerprint",
+      "input": {
+        "status": 404,
+        "method": "DELETE",
