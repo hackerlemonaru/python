@@ -73,3 +73,7 @@ jobs:
             --test "python -m restless._conformance" \
             --iterations 20000
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conformance-report
+          path: conformance.json
