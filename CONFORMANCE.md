@@ -18,3 +18,17 @@ are a pinned copy, so `python -m unittest` alone works without it.
 
 
 ```sh
+# in-process, no Node needed
+PYTHONPATH=src python -m unittest discover -s tests
+
+# the shared cross-language harness
+PYTHONPATH=src node ../node/spec/harness/run-vectors.mjs \
+  -- python -m restless._conformance
+
+# differential fuzz against the reference implementation
+PYTHONPATH=src node ../node/spec/harness/fuzz.mjs \
+  --ref  "node ../node/spec/driver/.build/node.js" \
+  --test "python -m restless._conformance" \
+  --iterations 20000
+```
+
