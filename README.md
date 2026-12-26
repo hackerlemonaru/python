@@ -18,3 +18,18 @@ This scans your project, figures out your framework, generates an OpenAPI spec, 
 Capture your API traffic and send it to [Restless](https://restless.ai).
 
 Works with any **WSGI** app (Flask, Django, Pyramid, Bottle) or **ASGI** app
+(FastAPI, Starlette, Quart). Python 3.8+. No dependencies.
+
+## Manual installation
+
+If you'd rather wire it up by hand:
+
+```sh
+pip install restless-sdk
+```
+
+## Use
+
+```python
+import os
+import restless
