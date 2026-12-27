@@ -59,3 +59,12 @@ Then wrap your app:
 
 ```python
 # Flask / Django / any WSGI
+app.wsgi_app = client.wsgi(app.wsgi_app)
+
+# FastAPI / Starlette / any ASGI
+app = client.asgi(app)
+```
+
+## The request view
+
+The callback receives a read-only `RequestInfo`, identical under WSGI and
