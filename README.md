@@ -75,3 +75,12 @@ ASGI, so the same callback works whichever you are on.
 | `request.header(name)` | One header, case-insensitive. `request["authorization"]` is an alias. |
 | `request.headers` | All of them, as a case-insensitive mapping. |
 | `request.method` | `"GET"`, `"POST"`, ... |
+| `request.path` | Path, including any mount prefix. |
+| `request.query_string` | Raw query string, without the `?`. |
+| `request.url` | Full URL, as the capture records it. |
+| `request.environ` / `request.scope` | The raw WSGI environ or ASGI scope; the other is `None`. |
+
+Nothing is hidden by the wrapper: anything it does not model is still on
+`request.environ` / `request.scope`.
+
+`request.route` is normally `None` here. The callback runs before your
