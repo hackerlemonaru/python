@@ -118,3 +118,13 @@ real route, read after the response.
   ```python
   client = restless.Restless(
       os.environ["RESTLESS_KEY"],
+      sampling={
+          "default": "on",
+          "routes": {"GET /health": "off", "GET /status": "errors",
+                     "GET /pets": 0.1, "* /pets/{id}": 0.5},
+      },
+  )
+  ```
+
+  Keys are a method (or `*` for any) and the route pattern your framework
+  matched; `{id}` and `:id` are the same. The same `sampling` block can live
