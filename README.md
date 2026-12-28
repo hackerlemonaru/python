@@ -133,3 +133,10 @@ real route, read after the response.
   and gets no `x-request-id`, `x-debug` or `x-api-feedback` header. An
   invalid value never raises: it falls back to `"on"` and says so under
   `DEBUG=restless`.
+
+## Never breaks your API
+
+Observability must not take down a production request path. Upload failures,
+callback exceptions, unserializable bodies and malformed input are all caught
+and swallowed (surfaced only under `DEBUG=restless`). Uploads happen on
+background threads, at most 4 at a time, each with a 10 s timeout, so a slow
