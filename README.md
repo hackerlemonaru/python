@@ -128,3 +128,8 @@ real route, read after the response.
 
   Keys are a method (or `*` for any) and the route pattern your framework
   matched; `{id}` and `:id` are the same. The same `sampling` block can live
+  in `.restless/settings.json`, and the argument wins per route. A request
+  on an `"off"` route, or a success on an `"errors"` route, sends nothing
+  and gets no `x-request-id`, `x-debug` or `x-api-feedback` header. An
+  invalid value never raises: it falls back to `"on"` and says so under
+  `DEBUG=restless`.
