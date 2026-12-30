@@ -10,3 +10,15 @@
       "input": {
         "status": 404,
         "method": "GET",
+        "route": "/car/{id}"
+      },
+      "expected": {
+        "strategy": "resource",
+        "key": "404:resource"
+      }
+    },
+    {
+      "id": "fp/404-concrete-id-is-parameterized",
+      "requirement": "FP-014",
+      "op": "fingerprint",
+      "input": {
