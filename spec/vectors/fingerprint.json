@@ -42,3 +42,14 @@
         "route": "/user/{id}/posts/{postId}"
       },
       "expected": {
+        "strategy": "resource",
+        "key": "404:resource"
+      }
+    },
+    {
+      "id": "fp/404-paramless-route",
+      "requirement": "FP-013",
+      "op": "fingerprint",
+      "input": {
+        "status": 404,
+        "method": "GET",
