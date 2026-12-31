@@ -34,3 +34,11 @@
     },
     {
       "id": "fp/404-collapses-across-routes",
+      "requirement": "FP-013",
+      "op": "fingerprint",
+      "input": {
+        "status": 404,
+        "method": "DELETE",
+        "route": "/user/{id}/posts/{postId}"
+      },
+      "expected": {
