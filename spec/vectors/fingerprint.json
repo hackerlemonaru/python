@@ -53,3 +53,8 @@
       "input": {
         "status": 404,
         "method": "GET",
+        "route": "/users"
+      },
+      "expected": {
+        "strategy": "endpoint",
+        "key": "404:endpoint"
