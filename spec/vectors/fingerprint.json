@@ -83,3 +83,11 @@
         "route": "/car/{id}",
         "responseHeaders": {
           "x-restless-error-code": "not_found"
+        }
+      },
+      "expected": {
+        "strategy": "resource",
+        "key": "404:resource"
+      },
+      "note": "404 is intercepted before the header strategy. A generic not_found must not re-collapse the two buckets."
+    },
