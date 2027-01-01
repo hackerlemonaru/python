@@ -58,3 +58,9 @@
       "expected": {
         "strategy": "endpoint",
         "key": "404:endpoint"
+      }
+    },
+    {
+      "id": "fp/404-no-route",
+      "requirement": "FP-014",
+      "op": "fingerprint",
