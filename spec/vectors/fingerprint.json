@@ -71,3 +71,15 @@
       "expected": {
         "strategy": "endpoint",
         "key": "404:endpoint"
+      }
+    },
+    {
+      "id": "fp/404-header-code-does-not-win",
+      "requirement": "FP-012",
+      "op": "fingerprint",
+      "input": {
+        "status": 404,
+        "method": "GET",
+        "route": "/car/{id}",
+        "responseHeaders": {
+          "x-restless-error-code": "not_found"
