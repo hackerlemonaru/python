@@ -64,3 +64,10 @@
       "id": "fp/404-no-route",
       "requirement": "FP-014",
       "op": "fingerprint",
+      "input": {
+        "status": 404,
+        "method": "GET"
+      },
+      "expected": {
+        "strategy": "endpoint",
+        "key": "404:endpoint"
