@@ -132,3 +132,11 @@
       "input": {
         "status": 400,
         "responseHeaders": {
+          "X-Restless-Error-Code": "invalid_param"
+        }
+      },
+      "expected": {
+        "strategy": "header",
+        "key": "400:invalid_param"
+      }
+    },
