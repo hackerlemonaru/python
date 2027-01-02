@@ -91,3 +91,18 @@
       },
       "note": "404 is intercepted before the header strategy. A generic not_found must not re-collapse the two buckets."
     },
+    {
+      "id": "fp/404-body-code-does-not-win",
+      "requirement": "FP-012",
+      "op": "fingerprint",
+      "input": {
+        "status": 404,
+        "method": "GET",
+        "route": "/users",
+        "responseBody": {
+          "code": "not_found"
+        }
+      },
+      "expected": {
+        "strategy": "endpoint",
+        "key": "404:endpoint"
