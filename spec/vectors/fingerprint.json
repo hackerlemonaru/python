@@ -106,3 +106,12 @@
       "expected": {
         "strategy": "endpoint",
         "key": "404:endpoint"
+      }
+    },
+    {
+      "id": "fp/header-code",
+      "requirement": "FP-010",
+      "op": "fingerprint",
+      "input": {
+        "status": 400,
+        "method": "GET",
