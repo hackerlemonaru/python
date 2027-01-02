@@ -126,3 +126,9 @@
       }
     },
     {
+      "id": "fp/header-case-insensitive",
+      "requirement": "FP-017",
+      "op": "fingerprint",
+      "input": {
+        "status": 400,
+        "responseHeaders": {
